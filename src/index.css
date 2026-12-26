@@ -1,0 +1,136 @@
+@config "../tailwind.theme.js";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme colors. Solid colors are "red green blue" so Tailwind can add opacity.
+ * page: main background, card: project cards, ink: text on both.
+ * panel: the Skills and Credentials sections. feature: project descriptions.
+ */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --page: 12 12 12;
+    --card: 12 12 12;
+    --ink: 215 226 234;
+    --panel: 255 255 255;
+    --panel-ink: 12 12 12;
+    --feature: 215 226 234;
+    --feature-ink: 12 12 12;
+
+    --error: 255 138 128;
+    --soft-text: 0.6;
+    --heading: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+    --glow: radial-gradient(closest-side, rgba(150, 60, 210, 0.5) 0%, rgba(118, 33, 176, 0.22) 50%, transparent 100%);
+    --button: linear-gradient(123deg, #18011f 7%, #b600a8 37%, #7621b0 72%, #be4c00 100%);
+    --button-shadow: 0px 4px 4px rgba(181, 1, 167, 0.25), 4px 4px 12px #7721b1 inset;
+    --decoration-filter: none;
+
+    --tile-backend: linear-gradient(135deg, #7621b0 0%, #2b0b45 100%);
+    --tile-frontend: linear-gradient(135deg, #b600a8 0%, #4a0a5e 100%);
+    --tile-data: linear-gradient(135deg, #be4c00 0%, #5a0f3c 100%);
+    --tile-cloud: linear-gradient(135deg, #4b5563 0%, #1c1f26 100%);
+
+    --project-1: linear-gradient(135deg, #b600a8 0%, #7621b0 100%);
+    --project-2: linear-gradient(135deg, #7621b0 0%, #2a1b8f 100%);
+    --project-3: linear-gradient(135deg, #be4c00 0%, #b600a8 100%);
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --page: 221 229 220;
+    --card: 236 241 234;
+    --ink: 33 48 41;
+    --panel: 248 250 246;
+    --panel-ink: 33 48 41;
+    --feature: 47 77 64;
+    --feature-ink: 240 245 238;
+
+    --error: 166 44 36;
+    --soft-text: 0.75;
+    --heading: linear-gradient(180deg, #263c32 0%, #5b7f6d 100%);
+    --glow: radial-gradient(closest-side, rgba(255, 255, 255, 0.95) 0%, rgba(246, 250, 244, 0.6) 50%, transparent 100%);
+    --button: linear-gradient(123deg, #1c3329 7%, #2f6b55 45%, #41755f 72%, #66793f 100%);
+    --button-shadow: 0px 6px 16px rgba(47, 77, 64, 0.25), 4px 4px 12px rgba(28, 51, 41, 0.6) inset;
+    --decoration-filter: hue-rotate(-110deg) saturate(0.45) brightness(1.15);
+
+    --tile-backend: linear-gradient(135deg, #3c7560 0%, #234a3b 100%);
+    --tile-frontend: linear-gradient(135deg, #5a7f6d 0%, #38584a 100%);
+    --tile-data: linear-gradient(135deg, #6d7b49 0%, #465232 100%);
+    --tile-cloud: linear-gradient(135deg, #66756d 0%, #414d47 100%);
+
+    --project-1: linear-gradient(135deg, #3c7560 0%, #7fa08a 100%);
+    --project-2: linear-gradient(135deg, #55706a 0%, #8aa39b 100%);
+    --project-3: linear-gradient(135deg, #6d7b49 0%, #9caa78 100%);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body,
+  #root {
+    background: rgb(var(--page));
+    font-family: 'Kanit', sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  /* On <html> only while the theme is changing, so colors fade instead of jumping. */
+  .theme-fade *,
+  .theme-fade {
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease,
+      border-color 0.4s ease,
+      filter 0.4s ease !important;
+  }
+
+  .hero-heading {
+    background: var(--heading);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .project-panel-top {
+    height: clamp(130px, 16vw, 230px);
+  }
+
+  .project-panel-bottom {
+    height: clamp(160px, 22vw, 340px);
+  }
+
+  /*
+   * A pinned card taller than the window has its lower edge covered by the next
+   * card before it can be seen. On short windows, shrink the images to fit.
+   * 448px = sticky offset + stack offset + card padding, header row and gaps.
+   */
+  @media (min-width: 768px) {
+    .project-panel-top {
+      height: min(clamp(130px, 16vw, 230px), max(110px, (100vh - 448px) * 0.4));
+    }
+
+    .project-panel-bottom {
+      height: min(clamp(160px, 22vw, 340px), max(140px, (100vh - 448px) * 0.6));
+    }
+  }
+}

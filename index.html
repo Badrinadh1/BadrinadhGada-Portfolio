@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0C0C0C" />
+    <meta name="description" content="Portfolio of Badrinadh Gada, Full Stack Java Developer building Spring Boot microservices, React frontends and cloud-native systems on AWS and Azure." />
+    <script>
+      // Runs before the page is drawn, so a saved light theme never flashes dark first.
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#DDE5DC';
+        }
+      } catch (e) {}
+    </script>
+    <title>Badrinadh Gada · Full Stack Java Developer</title>
+    <meta property="og:title" content="Badrinadh Gada · Full Stack Java Developer" />
+    <meta property="og:description" content="Spring Boot · React · AWS · Azure. Scalable, cloud-native web apps." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237621B0'/><text x='50' y='67' font-size='48' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'>BG</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
